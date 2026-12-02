@@ -1,8 +1,7 @@
 import inputData from './input.json' with { type: 'json' };
 
 const part1 = () => {
-  const waypoint = inputData.waypoint;
-  const program = inputData.part1.program;
+  const {waypoint, program} = inputData;
 
   let iterationCount = 0;
   let waypointIndex = 0;
@@ -29,11 +28,10 @@ const part1 = () => {
     }
   }, 0);
 }
-console.log(part1());
+console.log("Part 1:", part1());
 
 const part2 = () => {
-  const waypoint = inputData.waypoint;
-  const program = inputData.part2.program;
+  const {waypoint, program} = inputData;
 
   let totalDistance = 0;
 
@@ -45,11 +43,11 @@ const part2 = () => {
   for (let i = 0; i < program.length; i++) {
 
     const char = programArray.sort((a, b) => {
-      let aValue = waypoint.indexOf(a) + waypointIndex - (waypoint.length * iterationCount);
+      let aValue = waypoint.indexOf(a);
       if (aValue === 0) aValue = 6;
 
 
-      let bValue = waypoint.indexOf(b) + waypointIndex - (waypoint.length * iterationCount);
+      let bValue = waypoint.indexOf(b);
       if (bValue === 0) bValue = 6;
       
       return aValue - bValue;
@@ -78,4 +76,6 @@ const part2 = () => {
 
   return totalDistance;
 }
-console.log(part2());
+console.log("Part 2:", part2());
+
+console.log("Part 2 alternative:", (inputData.program.length * inputData.waypoint.length) - (inputData.waypoint.length - 1));
